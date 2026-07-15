@@ -29,7 +29,7 @@ pub(crate) fn target() -> Target {
             max_atomic_width: Some(64),
             atomic_cas: true,
 
-            features: "+m".into(),
+            features: "+m,+zicclsm,+unaligned-scalar-mem".into(),
             llvm_abiname: "lp64".into(),
             executables: true,
             panic_strategy: PanicStrategy::Abort,
