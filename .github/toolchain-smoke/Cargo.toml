@@ -1,0 +1,27 @@
+[package]
+name = "openvm-toolchain-smoke"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "atomic-smoke"
+path = "src/atomic.rs"
+
+[[bin]]
+name = "unaligned-smoke"
+path = "src/unaligned.rs"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+
+[profile.thin]
+inherits = "release"
+lto = "thin"
+
+[profile.fat]
+inherits = "release"
+lto = "fat"

@@ -113,6 +113,10 @@ cfg_select! {
         mod zkvm;
         use zkvm as imp;
     }
+    target_os = "openvm" => {
+        mod openvm;
+        use openvm as imp;
+    }
 }
 
 pub use imp::{alloc, dealloc, realloc};
@@ -123,6 +127,7 @@ cfg_select! {
         target_os = "solid_asp3",
         target_os = "uefi",
         target_os = "zkvm",
+        target_os = "openvm",
     ) => {
         #[inline]
         pub unsafe fn alloc_zeroed(layout: Layout) -> *mut u8 {
