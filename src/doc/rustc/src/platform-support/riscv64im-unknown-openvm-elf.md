@@ -2,7 +2,7 @@
 
 **Tier: 3**
 
-Target for [OpenVM](https://github.com/openvm-org/openvm/) virtual machines with the RV64IM ISA and custom RISC-V extensions defined through OpenVM's extension framework.
+Target for [OpenVM](https://github.com/openvm-org/openvm/) virtual machines with the RV64IM_ZICCLSM ISA and custom RISC-V extensions defined through OpenVM's extension framework.
 
 ## Target maintainers
 
@@ -35,9 +35,10 @@ default allocator. Partial support for the Rust `std` library is provided using 
 Further commentary and the `openvm` crate's higher-level I/O helpers are documented in the [OpenVM book](https://docs.openvm.dev/book/writing-apps/writing-a-program#rust-std-library-support).
 
 The target's execution environment is single-threaded, non-preemptive, and does not support
-privileged instructions. At present, unaligned accesses are not supported and will result in execution traps. The binaries expect no operating system and can be thought
-of as running on bare-metal. The target does not use `#[target_feature(...)]` or
-`-C target-feature=` values.
+privileged instructions. Misaligned scalar loads and stores are supported. The binaries expect no
+operating system and can be thought of as running on bare-metal.
+
+The target enables the LLVM features `+m,+zicclsm,+unaligned-scalar-mem,+relax` by default.
 
 Binaries are expected to be ELF.
 
@@ -97,10 +98,8 @@ The target currently does not support running the Rust test suite.
 
 ## Cross-compilation toolchains and C code
 
-Compatible C code can be built for this target on any compiler that has a RV64IM
-target. On clang and ld.lld linker, it can be generated using the
-`-march=rv64im`, `-mabi=lp64` with llvm features flag `features=+m` and llvm
-target `riscv64-unknown-none`.
+Compatible C code can be built with Clang and ld.lld using
+`--target=riscv64-unknown-none -march=rv64im_zicclsm -mabi=lp64 -mno-strict-align -mrelax`.
 
 [RISC-V specification]: https://riscv.org/wp-content/uploads/2015/01/riscv-calling.pdf
 [OpenVM]: https://github.com/openvm-org/openvm/

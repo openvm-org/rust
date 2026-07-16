@@ -8,7 +8,7 @@ pub(crate) fn target() -> Target {
         data_layout: "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128".into(),
         llvm_target: "riscv64".into(),
         metadata: TargetMetadata {
-            description: Some("OpenVM zero-knowledge Virtual Machine (RV64IM ISA)".into()),
+            description: Some("OpenVM zero-knowledge Virtual Machine (RV64IM_ZICCLSM ISA)".into()),
             tier: Some(3),
             host_tools: Some(false),
             std: Some(true),
@@ -29,7 +29,7 @@ pub(crate) fn target() -> Target {
             max_atomic_width: Some(64),
             atomic_cas: true,
 
-            features: "+m,+zicclsm,+unaligned-scalar-mem".into(),
+            features: "+m,+zicclsm,+unaligned-scalar-mem,+relax".into(),
             llvm_abiname: "lp64".into(),
             executables: true,
             panic_strategy: PanicStrategy::Abort,
